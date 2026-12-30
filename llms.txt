@@ -9,7 +9,7 @@ Software Developer, Faridabad, India
 - [CritiMatch](https://github.com/Haru00725/Critimatch): Matches emergency blood and resource requests with local donors. (Next.js, Prisma, PostgreSQL)
 
 ## Skills
-React, Next.js, TypeScript, Node.js, Python, FastAPI, PostgreSQL, Supabase, Kotlin, Jetpack Compose, REST APIs, Claude Code
+React, Next.js, TypeScript, Node.js, Python, FastAPI, PostgreSQL, Supabase, Kotlin, Jetpack Compose, REST APIs, Claude Code, Shopify
 
 ## Experience
 - AI Engineer Intern, Lovers AI, March-May 2026
