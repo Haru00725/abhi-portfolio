@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6f6f6"><title>Abhi Rawat, machine-readable portfolio</title><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Abhi Rawat", "jobTitle": "Software Developer", "email": "abhirawat2202@gmail.com", "sameAs": ["https://github.com/Haru00725", "https://www.linkedin.com/in/abhi-rawat-433b84284", "https://www.instagram.com/haru.dmg"], "knowsAbout": ["React", "Next.js", "TypeScript", "Node.js", "Python", "FastAPI", "PostgreSQL", "Supabase", "Kotlin", "Jetpack Compose", "REST APIs", "Claude Code"]}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip}
+body{margin:0;background:#f6f6f6;color:#0e1318;font:15px/1.6 monospace;-webkit-text-size-adjust:100%}
+#binCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+nav{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;display:flex;gap:10px;padding:6px 16px}
+#navCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+nav a{position:relative;z-index:1;color:#0e1318;text-decoration:none;font:600 14px/1 system-ui,sans-serif;padding:8px 14px}
+nav a.active{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+main{position:relative;z-index:1;max-width:70ch;margin:auto;padding:76px 20px max(48px,env(safe-area-inset-bottom))}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<body>
+<canvas id="binCanvas" aria-hidden="true"></canvas>
+<nav id="topNav"><canvas id="navCanvas" aria-hidden="true"></canvas><a href="index.html">Human</a><a class="active" href="machine.html">Machine</a></nav>
+<main>
+<p><a href="llms.txt">llms.txt</a> | <a href="portfolio.json">portfolio.json</a></p>
+<pre># Abhi Rawat
+Software Developer, Faridabad, India
+
+## Projects
+- [Makulayo](https://www.makulayo.com): Luxury perfume store with admin dashboard, database, Razorpay payments and Shiprocket shipping. (Next.js, Razorpay, Shiprocket)
+- [VAISHN](https://www.vaishn.in): Jewellery store with admin dashboard, database, Razorpay payments and Shiprocket shipping. (Next.js, Razorpay, Shiprocket)
+- [HireLens](https://hirelens.delusive.studio): AI resume and job description matching SaaS. (Next.js, TypeScript, Supabase, Razorpay)
+- [Vopli](https://github.com/Haru00725/Vopli): Offline file converter for Android, macOS and Windows, with a radial dial on Mac. (Kotlin, Jetpack Compose)
+- [CritiMatch](https://github.com/Haru00725/Critimatch): Matches emergency blood and resource requests with local donors. (Next.js, Prisma, PostgreSQL)
+
+## Skills
+React, Next.js, TypeScript, Node.js, Python, FastAPI, PostgreSQL, Supabase, Kotlin, Jetpack Compose, REST APIs, Claude Code
+
+## Experience
+- AI Engineer Intern, Lovers AI, March-May 2026
+- Freelance full stack developer, 2026
+
+## Education
+B.Tech CSE (AI/ML), Noida International University, 2023-2027
+
+## Contact
+- email: abhirawat2202@gmail.com
+- phone: +91-8929367707
+- github: https://github.com/Haru00725
+- linkedin: https://www.linkedin.com/in/abhi-rawat-433b84284
+- instagram: https://www.instagram.com/haru.dmg
+- discord: https://discord.com/users/634314808388222976
+</pre>
+</main>
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 0 and 1 binary particle scatter background
+(function(){
+  const c=document.getElementById('binCanvas'),x=c.getContext('2d');
+  const COUNT=140,m={x:-9999,y:-9999,active:false};
+  let W=0,H=0;
+  const bits=Array.from({length:COUNT},(_,i)=>({
+    ch:i%2?'1':'0',x:0,y:0,bx:0,by:0,vx:0,vy:0,seed:i*.9
+  }));
+  function resize(){
+    const d=Math.min(devicePixelRatio||1,2);
+    W=innerWidth;H=innerHeight;
+    c.width=Math.max(1,Math.floor(W*d));c.height=Math.max(1,Math.floor(H*d));
+    x.setTransform(d,0,0,d,0,0);
+    const cols=Math.max(8,Math.round(Math.sqrt(COUNT*(W/Math.max(1,H)))));
+    const rows=Math.ceil(COUNT/cols);
+    for(let i=0;i<COUNT;i++){
+      const bx=((i%cols)+.5)/cols*W+(Math.sin(i*2.1)*18);
+      const by=(Math.floor(i/cols)+.5)/rows*H+(Math.cos(i*1.7)*18);
+      bits[i].bx=bx;bits[i].by=by;
+      if(!bits[i].x){bits[i].x=bx;bits[i].y=by}
+    }
+  }
+  addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;m.active=true});
+  addEventListener('pointerleave',()=>{m.active=false});
+  let t=0;
+  function step(){
+    t+=.02;x.clearRect(0,0,W,H);
+    x.font='600 14px monospace';x.textAlign='center';x.textBaseline='middle';
+    for(const b of bits){
+      const tx=b.bx+Math.sin(t+b.seed)*6,ty=b.by+Math.cos(t+b.seed)*6;
+      if(!still){
+        if(m.active){
+          const dx=b.x-m.x,dy=b.y-m.y,dist=Math.hypot(dx,dy);
+          if(dist<110&&dist>0){const push=(110-dist)/110*7;b.vx+=(dx/dist)*push;b.vy+=(dy/dist)*push}
+        }
+        b.vx=(b.vx+(tx-b.x)*.08)*.84;b.vy=(b.vy+(ty-b.y)*.08)*.84;
+        b.x+=b.vx;b.y+=b.vy;
+      }else{b.x=b.bx;b.y=b.by}
+      x.fillStyle=b.ch==='1'?'rgba(0,113,206,0.16)':'rgba(14,19,24,0.14)';
+      x.fillText(b.ch,b.x,b.y);
+    }
+    if(!still)requestAnimationFrame(step);
+  }
+  resize();addEventListener('resize',resize);step();
+})();
+
+// Particle-scattered nav bar
+(function(){
+  const nav=document.getElementById('topNav'),nc=document.getElementById('navCanvas'),nx=nc.getContext('2d');
+  const NCOUNT=70,nm={x:-999,y:-999,active:false};
+  let NW=0,NH=0;
+  const np=Array.from({length:NCOUNT},(_,i)=>({
+    x:0,y:0,bx:0,by:0,vx:0,vy:0,seed:i*.7,
+    c:i%5===0?'#ffa862':i%7===0?'#0071ce':'#0e1318'
+  }));
+  function resizeNav(){
+    const d=Math.min(devicePixelRatio||1,2);
+    NW=nav.clientWidth;NH=nav.clientHeight;
+    nc.width=Math.max(1,Math.floor(NW*d));nc.height=Math.max(1,Math.floor(NH*d));
+    nx.setTransform(d,0,0,d,0,0);
+    for(let i=0;i<NCOUNT;i++){
+      const a=(i/NCOUNT)*Math.PI*2;
+      np[i].bx=NW/2+Math.cos(a)*(NW*.45)+(Math.random()-.5)*14;
+      np[i].by=NH/2+Math.sin(a)*(NH*.4)+(Math.random()-.5)*8;
+      if(!np[i].x){np[i].x=np[i].bx;np[i].y=np[i].by}
+    }
+  }
+  nav.addEventListener('pointermove',e=>{const r=nav.getBoundingClientRect();nm.x=e.clientX-r.left;nm.y=e.clientY-r.top;nm.active=true});
+  nav.addEventListener('pointerleave',()=>{nm.active=false});
+  let nt=0;
+  function stepNav(){
+    nt+=.03;nx.clearRect(0,0,NW,NH);
+    for(let i=0;i<NCOUNT;i++){
+      const p=np[i],tx=p.bx+Math.sin(nt+p.seed)*2.5,ty=p.by+Math.cos(nt+p.seed)*2;
+      if(!still){
+        if(nm.active){
+          const dx=p.x-nm.x,dy=p.y-nm.y,dist=Math.hypot(dx,dy);
+          if(dist<42&&dist>0){const push=(42-dist)/42*4.5;p.vx+=(dx/dist)*push;p.vy+=(dy/dist)*push}
+        }
+        p.vx=(p.vx+(tx-p.x)*.1)*.8;p.vy=(p.vy+(ty-p.y)*.1)*.8;
+        p.x+=p.vx;p.y+=p.vy;
+      }else{p.x=p.bx;p.y=p.by}
+      nx.globalAlpha=.35;nx.fillStyle=p.c;nx.fillRect(p.x,p.y,2.2,2.2);
+    }
+    nx.globalAlpha=1;
+    if(!still)requestAnimationFrame(stepNav);
+  }
+  resizeNav();addEventListener('resize',resizeNav);stepNav();
+})();
+</script>
+</body></html>

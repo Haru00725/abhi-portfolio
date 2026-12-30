@@ -1,0 +1,27 @@
+# Abhi Rawat
+Software Developer, Faridabad, India
+
+## Projects
+- [Makulayo](https://www.makulayo.com): Luxury perfume store with admin dashboard, database, Razorpay payments and Shiprocket shipping. (Next.js, Razorpay, Shiprocket)
+- [VAISHN](https://www.vaishn.in): Jewellery store with admin dashboard, database, Razorpay payments and Shiprocket shipping. (Next.js, Razorpay, Shiprocket)
+- [HireLens](https://hirelens.delusive.studio): AI resume and job description matching SaaS. (Next.js, TypeScript, Supabase, Razorpay)
+- [Vopli](https://github.com/Haru00725/Vopli): Offline file converter for Android, macOS and Windows, with a radial dial on Mac. (Kotlin, Jetpack Compose)
+- [CritiMatch](https://github.com/Haru00725/Critimatch): Matches emergency blood and resource requests with local donors. (Next.js, Prisma, PostgreSQL)
+
+## Skills
+React, Next.js, TypeScript, Node.js, Python, FastAPI, PostgreSQL, Supabase, Kotlin, Jetpack Compose, REST APIs, Claude Code
+
+## Experience
+- AI Engineer Intern, Lovers AI, March-May 2026
+- Freelance full stack developer, 2026
+
+## Education
+B.Tech CSE (AI/ML), Noida International University, 2023-2027
+
+## Contact
+- email: abhirawat2202@gmail.com
+- phone: +91-8929367707
+- github: https://github.com/Haru00725
+- linkedin: https://www.linkedin.com/in/abhi-rawat-433b84284
+- instagram: https://www.instagram.com/haru.dmg
+- discord: https://discord.com/users/634314808388222976

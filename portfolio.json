@@ -1,0 +1,64 @@
+{
+ "name": "Abhi Rawat",
+ "role": "Software Developer",
+ "location": "Faridabad, India",
+ "education": "B.Tech CSE (AI/ML), Noida International University, 2023-2027",
+ "experience": [
+  "AI Engineer Intern, Lovers AI, March-May 2026",
+  "Freelance full stack developer, 2026"
+ ],
+ "skills": [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Supabase",
+  "Kotlin",
+  "Jetpack Compose",
+  "REST APIs",
+  "Claude Code"
+ ],
+ "projects": [
+  {
+   "name": "Makulayo",
+   "url": "https://www.makulayo.com",
+   "summary": "Luxury perfume store with admin dashboard, database, Razorpay payments and Shiprocket shipping.",
+   "stack": "Next.js, Razorpay, Shiprocket"
+  },
+  {
+   "name": "VAISHN",
+   "url": "https://www.vaishn.in",
+   "summary": "Jewellery store with admin dashboard, database, Razorpay payments and Shiprocket shipping.",
+   "stack": "Next.js, Razorpay, Shiprocket"
+  },
+  {
+   "name": "HireLens",
+   "url": "https://hirelens.delusive.studio",
+   "summary": "AI resume and job description matching SaaS.",
+   "stack": "Next.js, TypeScript, Supabase, Razorpay"
+  },
+  {
+   "name": "Vopli",
+   "url": "https://github.com/Haru00725/Vopli",
+   "summary": "Offline file converter for Android, macOS and Windows, with a radial dial on Mac.",
+   "stack": "Kotlin, Jetpack Compose"
+  },
+  {
+   "name": "CritiMatch",
+   "url": "https://github.com/Haru00725/Critimatch",
+   "summary": "Matches emergency blood and resource requests with local donors.",
+   "stack": "Next.js, Prisma, PostgreSQL"
+  }
+ ],
+ "contact": {
+  "email": "abhirawat2202@gmail.com",
+  "phone": "+91-8929367707",
+  "github": "https://github.com/Haru00725",
+  "linkedin": "https://www.linkedin.com/in/abhi-rawat-433b84284",
+  "instagram": "https://www.instagram.com/haru.dmg",
+  "discord": "https://discord.com/users/634314808388222976"
+ }
+}
